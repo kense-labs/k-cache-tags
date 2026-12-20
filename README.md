@@ -1,6 +1,6 @@
 # k-cache-tags
 
-K0693 · 标签失效 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0693 · 标签失效 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 标签化缓存精准失效引擎，按标签位掩码批量逐出携带目标标签的条目，完整保留未关联条目。
 
@@ -11,7 +11,7 @@ K0693 · 标签失效 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cache_tags;`：
 
 ```sh
-k add kense-labs/k-cache-tags --version "^0.1.0"
+k add kense-labs/k-cache-tags --version "^0.1.1"
 k lock
 k audit
 ```

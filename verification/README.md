@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `647a6ceb359b186f867d4a111bd908932cf9943b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `e330075aff65fcf512fb247de6680b11a30321f1`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为标签化缓存精准失效引擎，按标签位掩码批量逐出携带目标标签的条目，完整保留未关联条目。
 - [独立判据及枚举](model.k) 生成 52 个观察值，期望为真的有 48 个，为假的有 4 个。
 - 输入边界为标签编号 -1..3 与 3 条目不同标签掩码组合共 40 组标签失效。
-- 契约文件 SHA-256 为 `9bec3bcb99199e1fa46990c6803ffcffa1d2b62f88652be13f534bb451118254`。
+- 契约文件 SHA-256 为 `12536eebed9d7f428eac2f321f1ca14b30f38bc6ca8937b01c8baacc364ca462`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `        if c.live[i] && core::has_tag(c.tags[i], tag_id) {` 改为 `        if c.live[i] && !core::has_tag(c.tags[i], tag_id) {` 后，第 4 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `        if c.live[i] && cache_tags_core::has_tag(c.tags[i], tag_id) {` 改为 `        if c.live[i] && !cache_tags_core::has_tag(c.tags[i], tag_id) {` 后，第 4 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

@@ -1,7 +1,7 @@
 namespace cache_tags;
 
 import std;
-import .internal.core;
+import .internal.cache_tags_core;
 
 struct TaggedCache {
     len:  i64      = 0,
@@ -28,7 +28,7 @@ fn invalidate_tag(c: TaggedCache&, tag_id: i64) -> InvalidateReport {
     var ev:  i64 = 0;
     var rem: i64 = 0;
     for i in 0..c.len {
-        if c.live[i] && core::has_tag(c.tags[i], tag_id) {
+        if c.live[i] && cache_tags_core::has_tag(c.tags[i], tag_id) {
             c.live[i] = false;
             ev += 1;
         } else if c.live[i] {

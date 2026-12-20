@@ -1,4 +1,4 @@
-namespace core;
+namespace cache_tags_core;
 
 import std;
 

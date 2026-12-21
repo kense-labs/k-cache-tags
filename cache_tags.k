@@ -16,12 +16,12 @@ struct InvalidateReport {
     remaining: i64  = 0,
 }
 
-fn tags_diagnostic(rc: i64) -> const u8[:] {
+inline fn tags_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "tag id outside 0..15";
 }
 
-fn invalidate_tag(c: TaggedCache&, tag_id: i64) -> InvalidateReport {
+inline fn invalidate_tag(c: TaggedCache&, tag_id: i64) -> InvalidateReport {
     if tag_id < 0 || tag_id >= 16 || c.len < 0 || c.len > 16 {
         return InvalidateReport { ok: false, rc: 1, evicted: 0, remaining: 0 };
     }
@@ -29,9 +29,9 @@ fn invalidate_tag(c: TaggedCache&, tag_id: i64) -> InvalidateReport {
     var rem: i64 = 0;
     for i in 0..c.len {
         if c.live[i] && cache_tags_core::has_tag(c.tags[i], tag_id) {
-            c.live[i] = false;
+            c.live[(i) & 15] = false;
             ev += 1;
-        } else if c.live[i] {
+        } else if c.live[(i) & 15] {
             rem += 1;
         }
     }
